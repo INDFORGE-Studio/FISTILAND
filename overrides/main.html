@@ -209,6 +209,23 @@
   <title>{{ seo_title }}</title>
 {% endblock %}
 
+{#- The game server is closed: one banner on every page, in the page's language. -#}
+{% block announce %}
+  {% set fl_closed = {
+    'en': ['Server closed', 'The FISTILAND server is no longer online. This wiki is kept as an archive.'],
+    'fr': ['Serveur fermé', 'Le serveur FISTILAND n’est plus en ligne. Ce wiki est conservé comme archive.'],
+    'de': ['Server geschlossen', 'Der FISTILAND-Server ist nicht mehr online. Dieses Wiki bleibt als Archiv erhalten.'],
+    'es': ['Servidor cerrado', 'El servidor FISTILAND ya no está en línea. Esta wiki se conserva como archivo.'],
+    'it': ['Server chiuso', 'Il server FISTILAND non è più online. Questa wiki resta come archivio.'],
+    'uk': ['Сервер закрито', 'Сервер FISTILAND більше не працює. Цю вікі збережено як архів.'],
+    'hr': ['Poslužitelj zatvoren', 'Poslužitelj FISTILAND više nije na mreži. Ovaj wiki ostaje kao arhiva.'],
+    'pl': ['Serwer zamknięty', 'Serwer FISTILAND nie jest już dostępny. Ta wiki pozostaje jako archiwum.']
+  } %}
+  <div style="margin:-.6rem -.8rem;padding:.6rem .8rem;background:#7a1f12;color:#fff;text-align:center">
+    <strong>{{ fl_closed.get(seo_lang, fl_closed['en'])[0] }}</strong> · {{ fl_closed.get(seo_lang, fl_closed['en'])[1] }}
+  </div>
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if page and page.meta is defined %}
